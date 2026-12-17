@@ -4,19 +4,23 @@
 [![rank](https://make.fun/badge/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/tenma325/vanilla-coffee-room-scent/rank.svg)](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557)
 [![reward](https://make.fun/badge/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/tenma325/vanilla-coffee-room-scent/reward.svg)](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557)
 
-This repository holds my entry for the make.fun bounty [Luxury Vanilla Coffee Room Scent Recipe](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557).
+Entry for the make.fun bounty [Luxury Vanilla Coffee Room Scent Recipe](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557).
 
-## The scent in one idea
+## A simmer pot, deliberately
 
-A simmer pot, not a spray. Whole coffee beans give the first, fresh-espresso breath; a split vanilla pod and a cinnamon stick warm it into cafe-doorway luxury; orange peel keeps the sweetness bright. Everything is an ordinary kitchen ingredient, measured exactly, and the result is a room scent only — nothing goes on skin, and there is no alcohol or flammable solvent anywhere in the recipe.
+The recipe perfumes a room the slow way: a small saucepan, water, and steam doing the carrying. That choice is the luxury. Sprays vanish in minutes and scented products for skin follow different rules entirely, while a gentle simmer keeps releasing fragrance for as long as the pot stays warm, and every ingredient in it came from an ordinary kitchen cupboard rather than a perfumery.
 
-## The second day
+## How the scent is layered
 
-The pot does not have to be a one-evening performance. Covered and refrigerated overnight, it reheats gently the next day: the coffee note softens, the vanilla deepens, and a single fresh strip of orange peel brings back the bright top note. The program prints this as a short note after the recipe, so the entry covers the pot's whole short life, not just its debut.
+The first breath is espresso, because coffee beans meet hot water before anything sweet arrives. Vanilla and cinnamon form the warm middle, the part that reads as a cafe doorway rather than a kitchen. Orange peel is the discipline at the top: without it, coffee and vanilla together can turn heavy and cloying, and the peel's brightness is what keeps guests saying the room smells good instead of sweet.
 
-## How the recipe is checked
+## Safety, printed where it belongs
 
-Before writing anything, the program verifies that the quantities are exact (750 ml of water, two tablespoons of coffee beans, one vanilla pod), that coffee and vanilla both lead in the ingredients and in the scent description, that the method is four numbered gentle steps that never boil hard, and that the room-scent-only safety limits are printed at the end.
+The recipe closes with its own limits: room scent only, nothing applied to skin, and no alcohol or flammable solvent anywhere in the method. Those lines are part of the entry text itself, not a footnote, because a recipe should carry its boundaries with it when it travels.
+
+## Checks before anything is written
+
+The program verifies the measured amounts, that coffee and vanilla both headline the ingredients and the scent description, that the method is four numbered steps guarding a gentle simmer, and that the safety limits are printed at the end.
 
 ## Running it
 
@@ -24,7 +28,7 @@ Before writing anything, the program verifies that the quantities are exact (750
 python3 main.py
 ```
 
-Running the program writes the recipe, followed by a newline, to `/output/entry.txt`, prints the same recipe to standard output, and adds the second-day note.
+It writes the recipe plus a trailing newline to `/output/entry.txt`, prints the recipe itself, and adds the second-evening advice.
 
 ## License
 
