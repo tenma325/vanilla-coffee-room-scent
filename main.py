@@ -1,17 +1,17 @@
-"""A small saucepan, and a whole room smells like a cafe window.
+"""A saucepan of water that perfumes a room like a cafe doorway.
 
-Written for the make.fun bounty Luxury Vanilla Coffee Room
-Scent Recipe, this program writes a short English recipe for
-a vanilla-coffee room scent made only from ordinary kitchen
-ingredients. It is a gentle simmer pot: water, coffee beans,
-a split vanilla pod, a cinnamon stick and orange peel warm
-together and steam the scent through the room. Nothing here
-touches skin, nothing is sprayed, and there are no flammable
-solvents at all — the luxury comes from the balance, warm
-coffee first, then vanilla rounding every edge of the steam.
-Re-authored after the competition opened, with a note on
-what the second day of the same pot smells like, because a
-good simmer pot is usually reheated once before it retires.
+Nothing in this recipe is sprayed, worn or burned as a candle:
+it is a simmer pot, the oldest room scent there is. Water
+carries the perfume as steam, whole coffee beans give the
+steam its first dark note, a split vanilla pod sweetens the
+middle of it, cinnamon adds warmth at the edges, and orange
+peel floats a bright top note over everything so the room
+smells inviting rather than heavy. The luxury the bounty
+asks for is proportion, not price: every ingredient is an
+ordinary kitchen item, measured exactly, warmed gently, and
+never allowed to boil hard or run dry. The closing lines of
+the recipe state its limits plainly, because a room scent
+that needs safety fine print should print it in the recipe.
 """
 
 from pathlib import Path
@@ -26,89 +26,89 @@ Scent: the first breath is fresh espresso, then warm vanilla and cinnamon soften
 Room scent only - do not apply to skin, and the recipe uses no alcohol and no flammable solvents."""
 
 
-def quantities_are_exact(text: str) -> bool:
-    """Confirm every main ingredient carries a measured amount.
+def amounts_are_measured(text: str) -> bool:
+    """Check the headline ingredients carry exact quantities.
 
-    A recipe a judge cannot reproduce is just a mood, so this
-    helper requires the water volume, the spoon measures and
-    the single vanilla pod to all be stated with numbers.
+    Perfume recipes fail as vibes and succeed as measures,
+    so the helper requires the water volume, the spoonfuls
+    of beans and the single split pod to be stated outright.
     """
     return "750 ml water" in text and "2 tablespoons whole coffee beans" in text and "1 vanilla pod" in text
 
 
-def coffee_and_vanilla_both_lead(text: str) -> bool:
-    """Confirm coffee and vanilla share the headline.
+def both_lead_notes_present(text: str) -> bool:
+    """Check coffee and vanilla each appear at least twice.
 
-    The bounty is specifically a vanilla-coffee scent, so
-    this helper requires both named ingredients to appear
-    in the ingredient list and again in the scent notes.
+    A vanilla-coffee scent owes the reader both headliners
+    in the ingredient list and again in the description of
+    the finished smell, so the helper counts both names.
     """
     return text.count("coffee") >= 2 and text.count("vanilla") >= 2
 
 
-def safety_limits_are_stated(text: str) -> bool:
-    """Confirm the room-scent-only limits are printed.
+def limits_printed_at_the_end(text: str) -> bool:
+    """Check the room-scent-only limits are stated, not implied.
 
-    The brief forbids skin application and flammable
-    solvents, so this helper requires the closing line to
-    say both restrictions out loud rather than imply them.
+    Skin application and flammable solvents are both ruled
+    out by the brief, so the recipe must say so in words a
+    reader cannot miss at the bottom of the card.
     """
     return "do not apply to skin" in text and "no flammable solvents" in text
 
 
-def scent_description_is_present(text: str) -> bool:
-    """Confirm the recipe describes what the room smells like.
+def smell_is_described(text: str) -> bool:
+    """Check the recipe promises a smell, not just a method.
 
-    Quantities and steps are not enough on their own, so
-    this helper requires the Scent paragraph that promises
-    espresso first and vanilla softening it afterwards.
+    Steps alone cannot sell a scent, so the helper requires
+    the descriptive paragraph that opens on fresh espresso
+    before the vanilla softens it.
     """
     return "Scent: the first breath is fresh espresso" in text
 
 
-def orange_peel_keeps_it_bright(text: str) -> bool:
-    """Confirm the orange peel is doing its one bright job.
+def peel_does_the_brightening(text: str) -> bool:
+    """Check the orange peel is credited with keeping things bright.
 
-    Coffee and vanilla alone can turn heavy and sweet, so
-    this helper requires the peel to be listed and the
-    scent notes to credit it with keeping things bright.
+    Coffee, vanilla and cinnamon can slump into heaviness,
+    so the peel has one job in this recipe and the helper
+    checks it is both listed and thanked for doing it.
     """
     return "peel of half an orange" in text and "orange peel keeping the sweetness bright" in text
 
 
-def steps_are_numbered_and_gentle(text: str) -> bool:
-    """Confirm the method is a handful of numbered steps.
+def method_is_gentle_and_numbered(text: str) -> bool:
+    """Check four numbered steps that protect the gentle simmer.
 
-    The simmer must stay gentle to smell luxurious rather
-    than burnt, so this helper requires four numbered
-    steps and the warning never to let the pot boil hard.
+    A hard boil would scorch the perfume into soup, so the
+    helper requires the numbered method and its explicit
+    warning to keep the pot at a bare simmer throughout.
     """
     return all(f"{n}." in text for n in (1, 2, 3, 4)) and "never let it boil hard" in text
 
 
-def second_day_note() -> str:
-    """Return a note on reheating the same pot the next day.
+def next_day_advice() -> str:
+    """Return advice for giving the same pot a second evening.
 
-    A simmer pot can be covered, refrigerated overnight and
-    gently reheated once: the coffee softens, the vanilla
-    deepens, and one fresh strip of orange peel restores the
-    bright top note the first day's steam carried away.
+    Covered and chilled overnight, the mixture reheats well
+    once: the coffee mellows, the vanilla deepens, and one
+    fresh strip of peel restores the brightness that the
+    first evening's steam carried out of the room.
     """
-    return "Day two: reheat gently, top up the water, and add one fresh strip of orange peel."
+    return "Second evening: chill the pot overnight, reheat gently, and refresh the peel."
 
 
 def main() -> None:
-    assert quantities_are_exact(ENTRY), "exact quantities are required"
-    assert coffee_and_vanilla_both_lead(ENTRY), "coffee and vanilla must both lead"
-    assert safety_limits_are_stated(ENTRY), "room scent only, no flammable solvents"
-    assert scent_description_is_present(ENTRY), "a scent description is required"
-    assert orange_peel_keeps_it_bright(ENTRY), "orange peel must keep the scent bright"
-    assert steps_are_numbered_and_gentle(ENTRY), "numbered gentle steps are required"
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ENTRY + "\n", encoding="utf-8")
+    assert amounts_are_measured(ENTRY), "exact quantities are required"
+    assert both_lead_notes_present(ENTRY), "coffee and vanilla must both lead"
+    assert limits_printed_at_the_end(ENTRY), "the safety limits must be printed"
+    assert smell_is_described(ENTRY), "a scent description is required"
+    assert peel_does_the_brightening(ENTRY), "the peel must keep the scent bright"
+    assert method_is_gentle_and_numbered(ENTRY), "numbered gentle steps are required"
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(ENTRY + "\n", encoding="utf-8")
     print(ENTRY)
-    print(second_day_note())
+    print(next_day_advice())
 
 
 if __name__ == "__main__":
